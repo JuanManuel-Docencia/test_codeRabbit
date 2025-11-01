@@ -1,41 +1,26 @@
-# Prerequisites
-*.d
+.DS_STORE
+out/**
+archive/**
+symmetric-client/**
+.gradle/**
+delete_build/**
+config.xml
+*.config.xml
+cache/**
+Omoikane.iml
+Omoikane.iws
+Omoikane.ipr
+smartPosORM.log
+cache
 
-# Compiled Object files
-*.slo
-*.lo
-*.o
-*.obj
+Omoikane.iws
 
-# Precompiled Headers
-*.gch
-*.pch
+*.iws
 
-# Linker files
-*.ilk
+*.log
 
-# Debugger Files
-*.pdb
+LogoHA.png
 
-# Compiled Dynamic libraries
-*.so
-*.dylib
-*.dll
+*.db
 
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
-*.lai
-*.la
-*.a
-*.lib
-
-# Executables
-*.exe
-*.out
-*.app
-
-# debug information files
-*.dwo
+cdsoro.properties

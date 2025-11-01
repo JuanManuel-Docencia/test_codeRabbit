@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?><!--
+    Document    : config.xml
+    Creado      : 15 de noviembre de 2008, 07:29 PM
+    Author      :
+        /* Author Phesus        //////////////////////////////
+        *  ORC,ACR             /////////////
+        *                     /////////////
+        *                    /////////////
+        *                   /////////////
+        * //////////////////////////////                   */
+    Description :
+        puerto serial        linux : /dev/ttySX     windows: COMX
+        puerto paralelo      linux : /dev/lpX       windows: LPTX:
+        puerto serial a usb  linux : /dev/ttyUSBX   windows: COMX
+        X es el valor del puerto en el que se encuentra
+
+    24/01/2014
+    Nuevos nodos opcionales
+    - "dropboxPath": Señala la carpeta local que está ligada a dropbox. Para lectura y escritura de transferencias de mercancía
+
+	02/08/2014
+	Se agregan los siguientes parámetros (nodos) OPCIONALES
+	- "URLJasperserver": URL del servidor Jasper Server para mostrar reportes avanzados
+	- "userJasperserver": Nombre de usuario del servidor jasper server
+	- "passJasperserver": Contraseña del servidor jasper server
+	- "multiSucursal": Habilita el modo mullti-sucursal, también es necesario añadir los archivos [sucursal].config.xml.
+		Valores permitidos: TRUE, FALSE. Default: FALSE
+	- "isFlywayActive": Habilita/deshabilita las migraciones automáticas de la base de datos.
+		Valores permitidos: TRUE, FALSE. Default: TRUE
+	
+    29/05/2014
+    - Nuevo nodo nombreImpresora. Almacena el nombre del sistema dado a un impresora seleccionada para imprimir tickets
+	- Nuevo nodo tipoImpresora. Se refiere al tipo de impresora que se utiliza para imprimir tickets. Opciones.
+		- "USB": Se refiere a cualquier impresora con un driver instalado, es decir, que aparezca en el cuadro de impresoras del sistema.
+		- "PARALELO": Se refiere a una impresora conectada al puerto paralelo físico o virtual, aunque no haya sido instalada mediante driver.
+
+	15/02/2014
+	- Agregué nodo HA. Activa y desactiva las características de alta disponibilidad, tales como catálogo de
+    productos sin conexión.
+
+    04/08/2013
+    - Se agrega el nodo authType, sus opciones:
+        - "NIP": Los usuarios se identifican mediante nips
+        - "FINGERPRINT": Los usuarios se identifican mediante huellas dactilares
+
+    02/08/2013
+    - Actualmente no se usa el campo "URLServidor" puesto que todo el programa se conecta directamente a MySQL
+
+
+    09/01/2013
+    - URLServidor default: http://localhost:5542
+
+	26/04/2012
+	- Se agrega nodo fingerPrintSDK, opciones (quitar comillas):
+	    - "GRIAULE"
+	    - "ONETOUCH"
+
+	31/07/2011
+	- Se quitan: basculaActiva y puertoBascula
+	- Bascula:
+		Propiedades con ejemplo:
+			activa='true' port='COM2' baud='9600' bits='8' stopBits='1' parity='None' stopChar='3'
+	
+	01/09/2010
+	- tipoCorte
+		1: Est�ndar, 2: Doble
+--><document>
+    <resolucionPantalla alto="720" ancho="1024"/>
+    <cacheSTable adelante="5" atras="3"/>
+
+
+    <URLServidor>http://localhost:5542</URLServidor>
+    <URLMySQL>jdbc:mysql://localhost/omoikane</URLMySQL>
+    <loginJasper>root</loginJasper>
+    <passJasper></passJasper>
+
+    <impresoraActiva>false</impresoraActiva>
+    <puertoImpresion>LPT1:</puertoImpresion>
+    <tipoImpresora>PARALELO</tipoImpresora>
+    <nombreImpresora></nombreImpresora>
+
+    <scannerActivo>false</scannerActivo>
+    <ScannerPort>COM4</ScannerPort>
+    <ScannerBaudRate>9600</ScannerBaudRate>
+    <fingerPrintSDK>ONETOUCH</fingerPrintSDK>
+    <authType>NIP</authType>
+    <HA>false</HA>
+    
+    <bascula activa="false" baud="9600" bits="8" parity="None" port="COM2" stopBits="1" stopChar="3" weightCommand=""/>
+    <fondoBlur>true</fondoBlur>
+    <idAlmacen>1</idAlmacen>
+    <idCaja>1</idCaja>
+    <tipoCorte>1</tipoCorte>
+</document>
